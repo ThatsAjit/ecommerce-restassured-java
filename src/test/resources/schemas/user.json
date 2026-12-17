@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "User",
+  "type": "object",
+  "required": ["id", "firstName", "lastName", "email", "username", "address"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "firstName": { "type": "string", "minLength": 1 },
+    "lastName": { "type": "string", "minLength": 1 },
+    "age": { "type": "integer", "minimum": 0 },
+    "email": { "type": "string", "pattern": "^[^@]+@[^@]+$" },
+    "username": { "type": "string", "minLength": 1 },
+    "address": {
+      "type": "object",
+      "required": ["city", "country"],
+      "properties": { "city": { "type": "string" }, "state": { "type": "string" }, "country": { "type": "string" } }
+    }
+  }
+}

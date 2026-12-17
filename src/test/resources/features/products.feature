@@ -44,3 +44,9 @@ Feature: Product catalogue
     When I list products in the "smartphones" category
     Then the response status is 200
     And every listed product has category "smartphones"
+
+  Scenario: Products can be sorted by price ascending
+    When I list 10 products sorted by "price" "asc"
+    Then the response status is 200
+    And the product list has 10 items
+    And the listed prices are in ascending order

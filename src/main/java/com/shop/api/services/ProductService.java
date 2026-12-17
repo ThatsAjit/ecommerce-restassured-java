@@ -20,6 +20,12 @@ public class ProductService {
         return given().spec(client.spec()).queryParam("limit", limit).queryParam("skip", skip).get("/products");
     }
 
+    public Response listSorted(String sortBy, String order, int limit) {
+        return given().spec(client.spec())
+                .queryParam("sortBy", sortBy).queryParam("order", order).queryParam("limit", limit)
+                .get("/products");
+    }
+
     public Response get(int id) {
         return given().spec(client.spec()).get("/products/{id}", id);
     }

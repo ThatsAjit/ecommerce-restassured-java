@@ -21,7 +21,7 @@ Notes:
 - DummyJSON validates and echoes writes (add, update, delete, cart creation) but never persists them, so scenarios assert the echoed result and nothing needs cleaning up.
 - Cart arithmetic (line total = price x quantity, cart total = sum of lines, discounted total below total) is checked with a one-cent tolerance because the API rounds.
 
-## Features and scenarios (16)
+## Features and scenarios (23)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -31,6 +31,13 @@ Notes:
 | products | Search returns only matching products |
 | products | The category list includes the main shop categories |
 | products | Products of a category all carry that category |
+| products | Products can be sorted by price ascending |
+| customers (`@customers`) | Listing customers pages through the directory |
+| customers | A customer can be fetched by id |
+| customers | Searching customers by name returns only matches |
+| customers | Customers can be filtered on a nested attribute |
+| customers | Adding a customer returns a new id and echoes the details |
+| customers | Fetching an unknown customer returns 404 with a message |
 | product-admin (`@admin`) | Adding a product returns a new id and echoes the product |
 | product-admin | Updating a product changes the given fields and keeps the rest |
 | product-admin | Deleting a product marks it as deleted |
@@ -88,7 +95,7 @@ src/test/java/com/shop/api/bdd/
   support/ScenarioContext.java    per-scenario state (services, last response, token)
   runners/TestRunner.java         Cucumber + TestNG runner
 src/test/resources/
-  features/                       products, product-admin, carts, auth
+  features/                       products, product-admin, carts, auth, customers
   schemas/                        product, product-list, cart, login
   config.properties
 ```

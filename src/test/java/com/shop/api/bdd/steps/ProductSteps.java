@@ -26,6 +26,11 @@ public class ProductSteps {
         ctx.lastResponse(ctx.products().list(limit, skip));
     }
 
+    @When("I list {int} products sorted by {string} {string}")
+    public void iListProductsSortedBy(int limit, String sortBy, String order) {
+        ctx.lastResponse(ctx.products().listSorted(sortBy, order, limit));
+    }
+
     @When("I fetch product {int}")
     public void iFetchProduct(int id) {
         ctx.lastResponse(ctx.products().get(id));
@@ -72,6 +77,15 @@ public class ProductSteps {
     public void theProductListHasItems(int count) {
         List<Object> products = ctx.lastResponse().path("products");
         assertEquals(products.size(), count, "products.size");
+    }
+
+    @Then("the listed prices are in ascending order")
+    public void theListedPricesAreInAscendingOrder() {
+        List<Float> prices = ctx.lastResponse().path("products.price");
+        assertTrue(prices.size() > 1, "Need at least two products, got " + prices);
+        for (int i = 1; i < prices.size(); i++) {
+            assertTrue(prices.get(i) >= prices.get(i - 1), "Prices not ascending at index " + i + ": " + prices);
+        }
     }
 
     @Then("the product list reports a total greater than {int}")

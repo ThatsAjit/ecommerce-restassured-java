@@ -4,6 +4,7 @@ import com.shop.api.client.ApiClient;
 import com.shop.api.client.TrafficLogFilter;
 import com.shop.api.services.AuthService;
 import com.shop.api.services.CartService;
+import com.shop.api.services.UserService;
 import com.shop.api.services.ProductService;
 import io.restassured.response.Response;
 
@@ -15,6 +16,7 @@ public class ScenarioContext {
     private final AuthService auth = new AuthService(client);
     private final ProductService products = new ProductService(client);
     private final CartService carts = new CartService(client);
+    private final UserService users = new UserService(client);
 
     private Response lastResponse;
     private String token;
@@ -29,6 +31,10 @@ public class ScenarioContext {
 
     public ProductService products() {
         return products;
+    }
+
+    public UserService users() {
+        return users;
     }
 
     public CartService carts() {
