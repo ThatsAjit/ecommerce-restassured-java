@@ -21,7 +21,7 @@ Notes:
 - DummyJSON validates and echoes writes (add, update, delete, cart creation) but never persists them, so scenarios assert the echoed result and nothing needs cleaning up.
 - Cart arithmetic (line total = price x quantity, cart total = sum of lines, discounted total below total) is checked with a one-cent tolerance because the API rounds.
 
-## Features and scenarios (23)
+## Features and scenarios (31)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -48,6 +48,14 @@ Notes:
 | auth | Logging in with a wrong password is rejected |
 | auth | The profile endpoint returns the logged-in user |
 | auth | The profile endpoint rejects anonymous calls |
+| cart-changes (`@cartchanges`) | Listing carts pages through them |
+| cart-changes | Merging products into a cart keeps what was already there |
+| cart-changes | Replacing a cart's products leaves only the new ones |
+| cart-changes | Deleting a cart marks it as deleted |
+| cart-changes | Fetching an unknown cart returns 404 with a message |
+| cart-changes | Selecting fields returns only those fields and the id |
+| cart-changes | Products sorted by rating come highest first |
+| cart-changes | A product carries its reviews and shipping terms |
 
 Responses are also validated against JSON schemas in `src/test/resources/schemas`.
 
