@@ -30,4 +30,17 @@ public class CartService {
     public Response forUser(int userId) {
         return given().spec(client.spec()).get("/carts/user/{userId}", userId);
     }
+
+    public Response list(int limit, int skip) {
+        return given().spec(client.spec()).queryParam("limit", limit).queryParam("skip", skip).get("/carts");
+    }
+
+    /** PUT /carts/{id}: merge true adds the products to the cart, merge false replaces them. */
+    public Response update(int id, boolean merge, List<Map<String, Object>> products) {
+        return given().spec(client.spec()).body(Map.of("merge", merge, "products", products)).put("/carts/{id}", id);
+    }
+
+    public Response delete(int id) {
+        return given().spec(client.spec()).delete("/carts/{id}", id);
+    }
 }

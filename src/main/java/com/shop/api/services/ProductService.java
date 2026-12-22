@@ -53,4 +53,9 @@ public class ProductService {
     public Response delete(int id) {
         return given().spec(client.spec()).delete("/products/{id}", id);
     }
+
+    /** GET /products/{id}?select=a,b: only the named fields plus the id. */
+    public Response getSelected(int id, String fields) {
+        return given().spec(client.spec()).queryParam("select", fields).get("/products/{id}", id);
+    }
 }
