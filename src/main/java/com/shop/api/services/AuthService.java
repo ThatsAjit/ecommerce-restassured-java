@@ -33,4 +33,17 @@ public class AuthService {
         }
         return spec.get("/auth/me");
     }
+
+    /** POST /auth/login with an arbitrary body, for requests that leave fields out. */
+    public Response loginWith(Map<String, Object> body) {
+        return given().spec(client.spec()).body(body).post("/auth/login");
+    }
+
+    /** POST /auth/refresh: trades a refresh token for a new pair of tokens. A null token sends an empty body. */
+    public Response refresh(String refreshToken) {
+        Map<String, Object> body = refreshToken == null
+                ? Map.of()
+                : Map.of("refreshToken", refreshToken, "expiresInMins", 30);
+        return given().spec(client.spec()).body(body).post("/auth/refresh");
+    }
 }

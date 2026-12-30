@@ -43,4 +43,9 @@ public class CartService {
     public Response delete(int id) {
         return given().spec(client.spec()).delete("/carts/{id}", id);
     }
+
+    /** POST /carts/add with an arbitrary body, for requests that leave fields out. */
+    public Response addRaw(Map<String, Object> body) {
+        return given().spec(client.spec()).body(body).post("/carts/add");
+    }
 }

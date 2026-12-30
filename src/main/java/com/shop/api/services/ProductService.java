@@ -58,4 +58,11 @@ public class ProductService {
     public Response getSelected(int id, String fields) {
         return given().spec(client.spec()).queryParam("select", fields).get("/products/{id}", id);
     }
+
+    /** GET /products/search with paging and a field selection. */
+    public Response searchPaged(String query, int limit, int skip, String fields) {
+        return given().spec(client.spec())
+                .queryParam("q", query).queryParam("limit", limit).queryParam("skip", skip).queryParam("select", fields)
+                .get("/products/search");
+    }
 }

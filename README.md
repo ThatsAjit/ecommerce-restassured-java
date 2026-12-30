@@ -21,7 +21,7 @@ Notes:
 - DummyJSON validates and echoes writes (add, update, delete, cart creation) but never persists them, so scenarios assert the echoed result and nothing needs cleaning up.
 - Cart arithmetic (line total = price x quantity, cart total = sum of lines, discounted total below total) is checked with a one-cent tolerance because the API rounds.
 
-## Features and scenarios (31)
+## Features and scenarios (43)
 
 | Feature (tag) | Scenario |
 |---|---|
@@ -56,6 +56,18 @@ Notes:
 | cart-changes | Selecting fields returns only those fields and the id |
 | cart-changes | Products sorted by rating come highest first |
 | cart-changes | A product carries its reviews and shipping terms |
+| sessions (`@sessions`) | Refreshing a session returns a new pair of tokens |
+| sessions | The refreshed access token opens the profile |
+| sessions | A made-up refresh token is forbidden |
+| sessions | Refreshing without a token is unauthorised |
+| sessions | A made-up access token does not open the profile |
+| sessions | Logging in without a password is a bad request |
+| sessions | A cart without products is refused |
+| sessions | A cart without a user is refused |
+| sessions | A cart for an unknown user is not found |
+| sessions | Paging past the last product returns an empty page with the real total |
+| sessions | A search with no match returns an empty list and a total of zero |
+| sessions | A search can be paged and trimmed to the fields a client needs |
 
 Responses are also validated against JSON schemas in `src/test/resources/schemas`.
 
